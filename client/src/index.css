@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* csslint ignore:start */
+@theme {
+  --font-display: "Playfair Display", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Poppins", sans-serif;
+  --font-hand: "Caveat", cursive;
+  --color-blush: #f8d7de;
+  --color-cream: #fff7ef;
+  --color-beige: #eadccb;
+  --color-rose: #d99aa8;
+  --color-lavender: #d9cdee;
+  --color-cocoa: #6b4f4a;
+  --color-warm: #fffaf6;
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(8deg); }
+  }
+}
+/*csslint ignore:end*/
+
+@layer utilities {
+  .glass {
+    background: rgb(255 255 255 / 0.38);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow: 0 8px 32px rgb(200 130 150 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.8);
+  }
+
+  .paper {
+    background-color: #fdf6e8;
+    background-image: repeating-linear-gradient(transparent 0 31px, #e8d9bf 31px 32px);
+    background-attachment: local;
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Poppins", sans-serif;
+    color: #6b4f4a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe6ec 0%, #fff7ef 45%, #e8def7 100%) fixed;
+  }
+  input, textarea, select {
+    border: 1px solid rgb(255 255 255 / 0.8);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.6);
+    padding: 0.625rem 1rem;
+    outline: none;
+    backdrop-filter: blur(8px);
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      filter 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      backdrop-filter 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: #d99aa8;
+    box-shadow: 0 0 0 2px rgb(217 154 168 / 0.3);
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid #d99aa8;
+    outline-offset: 2px;
+  }
+}
